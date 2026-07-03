@@ -24,7 +24,7 @@ export default function CallToAction() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Shop+No.+22+Sector+2+Rohtak+Haryana"
+              href="https://maps.app.goo.gl/fbf1roBDExHBFJMh9?g_st=ac"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white text-ink font-semibold px-7 py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-transform"

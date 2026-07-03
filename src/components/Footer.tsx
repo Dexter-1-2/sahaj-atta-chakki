@@ -1,6 +1,20 @@
 import { MapPin, Phone, MessageCircle, Clock, Share2, AtSign } from "lucide-react";
 import ChakkiWheel from "./ChakkiWheel";
 
+async function handleShare() {
+  const shareData = {
+    title: "सहज आटा चक्की | 100% Pure Fresh Flour",
+    text: "Check out Sahaj Atta Chakki — 100% pure freshly ground flour & grinding service in Rohtak, Sector 2. Shop No. 22.",
+    url: window.location.href,
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (_) { /* dismissed */ }
+  } else {
+    await navigator.clipboard.writeText(window.location.href);
+    alert("Link copied to clipboard!");
+  }
+}
+
 export default function Footer() {
   return (
     <footer className="bg-ink text-cream/80">
@@ -35,10 +49,10 @@ export default function Footer() {
         <div>
           <h4 className="font-display font-semibold text-cream mb-4">Follow Us</h4>
           <div className="flex gap-3">
-            <a href="#" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/10 hover:bg-wheat hover:text-ink flex items-center justify-center transition-colors">
+            <button onClick={handleShare} aria-label="Share this website" className="w-10 h-10 rounded-full bg-white/10 hover:bg-wheat hover:text-ink flex items-center justify-center transition-colors">
               <Share2 size={17} />
-            </a>
-            <a href="#" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white/10 hover:bg-wheat hover:text-ink flex items-center justify-center transition-colors">
+            </button>
+            <a href="https://wa.me/919711186986" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full bg-white/10 hover:bg-wheat hover:text-ink flex items-center justify-center transition-colors">
               <AtSign size={17} />
             </a>
           </div>
